@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<note version="0.3" xmlns:link="http://beatniksoftware.com/tomboy/link" xmlns:size="http://beatniksoftware.com/tomboy/size" xmlns="http://beatniksoftware.com/tomboy">
+  <title>Project Notes</title>
+  <text xml:space="preserve"><note-content version="0.1">Project Notes
+
+<bold>Bold</bold> <italic>italic</italic> <strikethrough>strike</strikethrough> <highlight>hl</highlight> <monospace>mono</monospace>
+<size:small>small</size:small> <size:large>large</size:large> <size:huge>huge</size:huge>
+<link:internal>Other Note</link:internal> <link:url>https://example.com</link:url>
+<list><list-item dir="ltr">item one
+</list-item><list-item dir="ltr">item two<list><list-item dir="ltr">nested</list-item></list></list-item></list></note-content></text>
+  <tags>
+    <tag>system:notebook:Work</tag>
+  </tags>
+</note>

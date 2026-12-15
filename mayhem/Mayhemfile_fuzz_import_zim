@@ -1,0 +1,11 @@
+project: savantenvs/cherrytree
+target: fuzz-import-zim
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-import-zim/testsuite
+
+cmds:
+  - cmd: /mayhem/build/fuzz_import_zim
+    libfuzzer: true
+    timeout: 10

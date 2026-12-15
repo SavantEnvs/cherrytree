@@ -1,0 +1,13 @@
+project: savantenvs/cherrytree
+target: fuzz-import-leo
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-import-leo/testsuite
+
+# File-input target (harness built with -DCT_FILE_MAIN, no libFuzzer entry): any <v> element without a
+# t attribute dereferences a null xmlpp::Attribute (read_leo_vnode, ct_parser.cc), so nearly every
+# mutation crashed the libFuzzer build and its run #1 covered only 24 edges.
+cmds:
+  - cmd: /mayhem/build/import_leo_file @@
+    timeout: 10
