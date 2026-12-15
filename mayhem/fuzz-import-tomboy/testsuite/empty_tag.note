@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<note version="0.3">
+  <title>Harmless Meeting Note</title>
+  <tags>
+    <tag></tag>
+  </tags>
+  <text>
+    <note-content version="0.1">This is a normal looking note.</note-content>
+  </text>
+</note>

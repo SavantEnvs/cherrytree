@@ -1,0 +1,14 @@
+project: savantenvs/cherrytree
+target: fuzz-import-trees
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-import-trees/testsuite
+
+# File-input target (harness built with -DCT_FILE_MAIN, no libFuzzer entry): the first byte picks
+# Mempad/Treepad/indented list, and any Mempad input with fewer than two NUL-separated strings
+# overflows the heap (mem_strs.begin() + 2 in parse_mempad_strings, ct_parser.cc). About a third of
+# all mutations crash, so the libFuzzer build failed Mayhem's 5-iteration sanity check (run #1).
+cmds:
+  - cmd: /mayhem/build/import_trees_file @@
+    timeout: 10

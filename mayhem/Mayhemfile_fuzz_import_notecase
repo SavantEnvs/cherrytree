@@ -1,0 +1,13 @@
+project: savantenvs/cherrytree
+target: fuzz-import-notecase
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-import-notecase/testsuite
+
+# File-input target (harness built with -DCT_FILE_MAIN, no libFuzzer entry): an EMPTY file deterministically
+# trips UBSan in the upstream parser (begin()+1 on an empty regex split, ct_parser_html.cc), and
+# libFuzzer always executes the empty input first, so a libFuzzer target would never iterate.
+cmds:
+  - cmd: /mayhem/build/import_notecase_file @@
+    timeout: 10
